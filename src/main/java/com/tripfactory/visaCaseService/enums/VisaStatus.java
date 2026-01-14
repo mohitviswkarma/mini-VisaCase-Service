@@ -12,6 +12,7 @@ public enum VisaStatus {
     VISA_APPROVED,
     VISA_REJECTED,
     COMPLETED,
+    PENDING
 }
 
 /*

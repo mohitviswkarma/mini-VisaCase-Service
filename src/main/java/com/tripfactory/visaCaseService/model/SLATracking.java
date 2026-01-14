@@ -60,6 +60,18 @@ public class SLATracking {
     @Column(name = "is_breached", nullable = false)
     private boolean isBreached = false;
 
+    protected SLATracking() {
+    }
+
+    public SLATracking(VisaCases visaCaseId, VisaCases status, TimeRange customerTime,
+                      TimeRange agentTime, Long slaLimitHours) {
+        this.visaCaseId = visaCaseId;
+        this.status = status;
+        this.customerTime = customerTime;
+        this.agentTime = agentTime;
+        this.slaLimitHours = slaLimitHours;
+    }
+
     public Long getId() {
         return id;
     }

@@ -1,5 +1,69 @@
-
 package com.tripfactory.visaCaseService.app;
+
+import com.tripfactory.visaCaseService.controller.AuthController;
+import com.tripfactory.visaCaseService.enums.UserType;
+import com.tripfactory.visaCaseService.repository.UserRepository;
+import com.tripfactory.visaCaseService.repository.impl.UserRepositoryImpl;
+import com.tripfactory.visaCaseService.service.AuthService;
+import com.tripfactory.visaCaseService.util.HibernateUtil;
+import jakarta.persistence.EntityManager;
+import org.hibernate.SessionFactory;
+
+public class Main {
+
+    public static void main(String[] args) {
+        SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
+        EntityManager entityManager = sessionFactory.createEntityManager();
+
+        try {
+            entityManager.getTransaction().begin();
+
+            UserRepository userRepository = new UserRepositoryImpl(entityManager);
+            AuthService authService = new AuthService(userRepository);
+            AuthController authController = new AuthController(authService);
+
+
+            System.out.println("Processing Registration...");
+           /* 
+            authController.registerUser(
+                "mohit1", 
+                "mohit1@gmail.com",
+                "12345678",
+                UserType.CUSTOMER, 
+                25, 
+                "Mohit", 
+                "Vish"
+            );
+*/
+          //  authController.loginUser("mohit1@gmail.com", "12345678");
+
+          //create VisaCases
+                
+        authController.CreateVisaCase("logedInUserId","DestinationCountry","travelStartDate","travelEndDate");
+
+            entityManager.getTransaction().commit();
+            System.out.println("trx commited and finished!");
+
+        } catch (Exception e) {
+            if (entityManager.getTransaction().isActive()) {
+                entityManager.getTransaction().rollback();
+                System.err.println("Transaction Rolled Back due to error.");
+            }
+            e.printStackTrace();
+            
+        } finally {
+            if (entityManager.isOpen()) {
+                entityManager.close();
+            }
+            HibernateUtil.shutdown();
+        }
+    }
+}
+
+
+/* 
+package com.tripfactory.visaCaseService.app;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -7,27 +71,64 @@ import org.hibernate.cfg.Configuration;
 //src/main/resources/logging.properties
 
 import com.tripfactory.visaCaseService.model.User;
+import com.tripfactory.visaCaseService.repository.UserRepository;
+import com.tripfactory.visaCaseService.repository.impl.UserRepositoryImpl;
+import com.tripfactory.visaCaseService.controller.AuthController;
 import com.tripfactory.visaCaseService.enums.UserType;
 
 public class Main {
         public static void main(String[] args) {
-                System.out.println("Visa Case Service Application Started");
-                User user = new User("mohit5",
-                                "mohit5@gmail.com",
-                                UserType.AGENT,
-                                22,
-                                "Mohit5");
 
-               
-                Configuration config = new Configuration();
-                config.configure("hibernate.cfg.xml");
-                config.addAnnotatedClass(User.class);
-                SessionFactory sessionFactory = config.buildSessionFactory();
-                Session session = sessionFactory.openSession();
-                Transaction transaction = session.beginTransaction();
-                session.persist(user);
-                transaction.commit();
-                System.out.println("User ID: " + user.getUserId());
+
+        //dependecy injection for repository
+        //controler layer
+        //service layer
+
+            private   UserRepository userRepository = new UserRepositoryImpl() ;
+                        
+                //controller call
+        
+        AuthController authController = new AuthController();
+        authController.registerUser("mohit1", "mohit1@gmail.com",
+                 "1234", UserType.CUSTOMER, 25, "Mohit", "Vish");
+
+        
+        
+
+
+
+
+
+             
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            /*
+                 * System.out.println("Visa Case Service Application Started");
+                 * User user = new User("mohit1", "Mohit1@gmail.com", UserType.CUSTOMER, 25,
+                 * "Mohit", "VIsh");
+                 * 
+                 * Configuration config = new Configuration();
+                 * config.configure("hibernate.cfg.xml");
+                 * config.addAnnotatedClass(User.class);
+                 * 
+                 * SessionFactory sessionFactory = config.buildSessionFactory();
+                 * Session session = sessionFactory.openSession();
+                 * Transaction transaction = session.beginTransaction();
+                 * session.persist(user);
+                 * transaction.commit();
+                 * System.out.println("User ID: " + user.getUserId());
+                 * 
+                 * 
+                 
 
         }
 }
+*/

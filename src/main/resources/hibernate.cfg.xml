@@ -54,6 +54,11 @@
         <!-- ===================== -->
 
         <mapping class="com.tripfactory.visaCaseService.model.User"/>
+        <mapping class="com.tripfactory.visaCaseService.model.AuditLog"/>
+<mapping class="com.tripfactory.visaCaseService.model.CaseAssignment"/>
+<mapping class="com.tripfactory.visaCaseService.model.Document"/>
+<mapping class="com.tripfactory.visaCaseService.model.SLATracking"/>
+<mapping class="com.tripfactory.visaCaseService.model.VisaCases"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -54,4 +54,32 @@ public class AuditLog {
     protected void onCreate() {
         this.eventTimestamp = LocalDateTime.now();
     }
+
+    protected AuditLog() {
+    }
+
+    public AuditLog(EntityType entityType, 
+        Long entityId, AuditAction action, 
+        String oldValue, String newValue, User user, String metadata) {
+        this.entityType = entityType;
+        this.entityId = entityId;
+        this.action = action;
+        this.oldValue = oldValue;
+        this.newValue = newValue;
+        this.user = user;
+        this.metadata = metadata;
+    }
+
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+    public EntityType getEntityType() {
+        return entityType;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
 }

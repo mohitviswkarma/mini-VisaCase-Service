@@ -7,16 +7,7 @@ import com.tripfactory.visaCaseService.enums.Country;
 import com.tripfactory.visaCaseService.enums.VisaStatus;
 import com.tripfactory.visaCaseService.enums.VisaType;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Index;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "visacases",
@@ -40,12 +31,16 @@ public class VisaCases {
     @JoinColumn(name = "customer_id", referencedColumnName = "user_id" )
     private User customer;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "destination_country", nullable = false)
     private Country destinationCountry;
 
+
+    @Enumerated(EnumType.STRING)
     @Column(name = "visa_type", nullable = false)
     private VisaType visaType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "visa_status", nullable = false)
     private VisaStatus status;
 
@@ -69,5 +64,78 @@ public class VisaCases {
 
     @Column(name = "travel_end_date", nullable = false)
     private Date travelEndDate;
+
+    protected VisaCases() {}
+
+    // before creating VisaCase need to check age and other business logic eg. startdate and enddate , visatype, sourceCountry != Desti...
+   public VisaCases(String caseNumber, User customer, Country destinationCountry, VisaType visaType,
+              VisaStatus status, User agentId, LocalDateTime assignedAt,
+              Date travelStartDate, Date travelEndDate) {
+        this.caseNumber = caseNumber;
+        this.customer =customer;
+        this.destinationCountry = destinationCountry;
+        this.visaType = visaType;
+        this.status = status;
+        this.agentId = agentId;
+        this.assignedAt = assignedAt;
+        this.createdAt = LocalDateTime.now();
+        this.statusUpdatedAt = LocalDateTime.now();
+        this.travelStartDate = travelStartDate;
+        this.travelEndDate = travelEndDate;
+    }
+
+
+    //getters
+    public Long getVisaCaseId() {
+        return visaCaseId;
+    }
+    public String getCaseNumber() {
+        return caseNumber;
+    }
+    public User getCustomer() {
+        return customer;
+    }
+
+    public Country getDestinationCountry() {
+        return destinationCountry;
+    }
+
+    public VisaType getVisaType() {
+        return visaType;
+    }   
+    public VisaStatus getStatus() {
+        return status;      
+    }
+
+    public User getAgentId() {
+        return agentId;
+    }
+
+    public LocalDateTime getAssignedAt() {
+        return assignedAt;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getStatusUpdatedAt() {
+        return statusUpdatedAt;
+    }
+
+    public Date getTravelStartDate() {
+        return travelStartDate;
+    }
+
+    public Date getTravelEndDate() {
+        return travelEndDate;
+    }
+
+    public void setStatus(VisaStatus status) {
+        this.status = status;
+    }
+
+    
+
 
 }

@@ -33,12 +33,14 @@ public class CaseAssignment {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private VisaCases visaCaseId;
 
+    @OneToOne
     @JoinColumn(name = "agent_id", nullable = false)
     private User agentId;
 
     @Column(name = "assigned_at", nullable = false)
     private LocalDateTime assignedAt;
 
+    @OneToOne
     @JoinColumn(name = "assigned_by", nullable = false)
     private User assignedBy;  //customer or admin or agent-to-agent reassignment
 
@@ -52,5 +54,50 @@ public class CaseAssignment {
 
     @Column(name="notes", nullable = true, columnDefinition = "TEXT")
     private String notes;
+
+    protected CaseAssignment() {
+    }
+
+    public CaseAssignment(Long id, VisaCases visaCaseId, User agentId, LocalDateTime assignedAt, User assignedBy, boolean isCurrent, LocalDateTime unassignedAt, String notes) {
+        this.id = id;
+        this.visaCaseId = visaCaseId;
+        this.agentId = agentId;
+        this.assignedAt = assignedAt;
+        this.assignedBy = assignedBy;
+        this.isCurrent = isCurrent;
+        this.unassignedAt = unassignedAt;
+        this.notes = notes;
+    }
+
+    //Getters
+    public Long getId() {
+        return id;
+    }
+    public VisaCases getVisaCaseId() {
+        return visaCaseId;
+    }
+    public User getAgentId() {
+        return agentId;
+    }
+    public LocalDateTime getAssignedAt() {
+        return assignedAt;
+    }
+    public User getAssignedBy() {
+        return assignedBy;
+    }
+
+    public boolean isCurrent() {
+        return isCurrent;
+    }
+
+    public LocalDateTime getUnassignedAt() {
+        return unassignedAt;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+
 
 }

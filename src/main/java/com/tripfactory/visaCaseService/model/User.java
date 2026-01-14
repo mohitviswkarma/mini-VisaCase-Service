@@ -1,4 +1,7 @@
 
+/*
+NOTE: Password is stored in Plain text format for simplicity.
+*/
 package com.tripfactory.visaCaseService.model;
 
 import java.time.LocalDateTime;
@@ -7,6 +10,8 @@ import java.util.UUID;
 import com.tripfactory.visaCaseService.enums.UserType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -31,10 +36,22 @@ public class User {
         @Column(name ="email", nullable = false, unique = true)
         private String email;
 
+
+        @Column(name ="password", nullable = false)
+        private String password;
+
+        @Column(name ="age", nullable = false)
         private  int age;
+
+        @Enumerated(EnumType.STRING)
+        @Column(name = "user_type", nullable = false)
         private  UserType userType;
 
-        private String fullName;
+        @Column(name ="firstName", nullable = true)
+        private String firstName;
+
+        @Column(name ="lastName", nullable = true)
+        private String lastName;
 
        @Column(name = "created_at", nullable = false, updatable = false)
         private LocalDateTime createdAt;
@@ -50,12 +67,14 @@ public class User {
 
         public User() {}
 
-        public User( String userName, String email, UserType userType, int age,String fullName) {
+        public User( String userName, String email,String password, UserType userType, int age,String firstName,String lastName) {
                 this.userName = userName;
                 this.email = email;
+                this.password=password;
                 this.userType = userType;
                 this.age = age;
-                this.fullName=fullName;
+                this.firstName=firstName;
+                this.lastName=lastName;
             }
             
         public UUID getUserId() {
@@ -67,16 +86,23 @@ public class User {
         public int getAge() {
                 return age;
         }
-        public String getEmail() {
+        public String getEmailId() {
                 return email;   
+        }
+
+        public String getPassword() {
+                return password;
         }
 
         public UserType getUserType() {
                 return userType;
         }
-        public String getFullName() {
-                return fullName;
+        public String getFirstName() {
+                return firstName;
         }       
+        public String getLastName() {
+                return lastName;
+        }
 
 
 

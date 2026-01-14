@@ -65,5 +65,54 @@ public class Document {
     }
 
     protected Document() {}
+
+    public Document(Long visaCaseId, DocumentType documentType, String fileName, String filePath,
+                    String fileExtension, Long fileSize) {
+        this.visaCaseId = visaCaseId;
+        this.documentType = documentType;
+        this.fileName = fileName;
+        this.filePath = filePath;
+        this.fileExtension = fileExtension;
+        this.fileSize = fileSize;
+    }
+
+    //getter
+    public Long getId() {
+        return id;
+    }
+    public Long getVisaCaseId() {
+        return visaCaseId;
+    }
+    public DocumentType getDocumentType() {
+        return documentType;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+    public String getFilePath() {
+        return filePath;
+    }
+    public String getFileExtension() {
+        return fileExtension;
+    }
+    public Long getFileSize() {
+        return fileSize;
+    }
+    public DocumentStatus getStatus() {
+        return status;
+    }
+    public LocalDateTime getUploadedAt() {
+        return uploadedAt;
+    }
+    public LocalDateTime getReviewedAt() {
+        return reviewedAt;
+    }
+    public Long getReviewedBy() {
+        return reviewedBy;
+    }
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
     
 }
