@@ -37,18 +37,17 @@ public class AuthController {
         }
     }
 
-    /*
-     public VisaCases(String caseNumber, User customer, Country destinationCountry, VisaType visaType,
-                VisaStatus status, User agentId, LocalDateTime assignedAt,
-                Date travelStartDate, Date travelEndDate)
-    */
+    public User getLoggedInUser(String EmailId) {
+        User currentUser = authService.getUserByEmail(EmailId);
+        return currentUser;
+    }
 
     public void CreateVisaCase(String customerId,
             String destinationCountry,
             String travelStartDate,
             String travelEndDate) {
         //call visa case service to create visa case
-        
+
     }
 
 }

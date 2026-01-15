@@ -8,52 +8,69 @@ import com.tripfactory.visaCaseService.enums.VisaStatus;
 import com.tripfactory.visaCaseService.enums.VisaType;
 import com.tripfactory.visaCaseService.model.User;
 import com.tripfactory.visaCaseService.model.VisaCases;
+import com.tripfactory.visaCaseService.repository.VisaCaseRepository;
+
 
 public class VisaCaseService {
-            //VisaCase
+    // create visacasae
 
-            //create visacasae
- /*
-    public VisaCases(String caseNumber, User customer, Country destinationCountry, VisaType visaType,
-              VisaStatus status, User agentId, LocalDateTime assignedAt,
-              Date travelStartDate, Date travelEndDate) {
- */
- public void CreateVisaCase(User user, Country DestinationCountry,
-         Date travelStartDate, Date travelEndDate) {
+    private VisaCaseRepository visaCaseRepository;
+   public VisaCaseService(VisaCaseRepository visaCaseRepository) {
+        this.visaCaseRepository = visaCaseRepository;
+    }  
 
-     String caseNumber = "VC" + System.currentTimeMillis();
-     /*  VisaType visaType = determineVisaType(DestinationCountry); */
-     VisaType visaType = VisaType.TOURIST_VISA;
-     VisaStatus status = VisaStatus.CREATED;
-     /*    User agentId = availableAgentBasedOnDestination(DestinationCountry);*/
-        User agentId = null; 
+    public void CreateVisaCase(User user, Country DestinationCountry,
+            Date travelStartDate, Date travelEndDate) {
+                try {
+                if (user == null) {
+                    throw new Exception("User cannot be null");
+                }
+                if (DestinationCountry == null) {
+                    throw new Exception("Destination country cannot be null");
+                }
+                if (travelStartDate == null || travelEndDate == null) {
+                    throw new Exception("Travel dates cannot be null");
+                }
+                if (travelEndDate.before(travelStartDate)) {
+                    throw new Exception("Travel end date cannot be before start date");
+                }
+                // if(DestinationCountry is not a valid among enum Country){
+                //     throw new Exception("Invalid destination country"); 
+                // }
+
+                } catch (Exception e) {
+                    throw new RuntimeException("Error validating visa case data: " + e.getMessage());
+                }
+
+        String caseNumber = "VC" + System.currentTimeMillis();
+        /* VisaType visaType = determineVisaType(DestinationCountry); */
+        VisaType visaType = VisaType.TOURIST_VISA;
+        VisaStatus status = VisaStatus.CREATED;
+        /* User agentId = availableAgentBasedOnDestination(DestinationCountry); */
+        User agentId = null;
         LocalDateTime assignedAt = LocalDateTime.now();
 
-    VisaCases visaCase = new VisaCases(caseNumber, 
-        user, DestinationCountry, visaType, status, agentId, assignedAt, 
-        travelStartDate, travelEndDate);
+        VisaCases visaCase = new VisaCases(caseNumber,
+                user, DestinationCountry, visaType, status, agentId, assignedAt,
+                travelStartDate, travelEndDate);
+                visaCaseRepository.save(visaCase);
+                System.out.println("Visa case created with case number: " + caseNumber);
+    }
 
-    //persist visaCase to database
-    //visaCaseRepository.save(visaCase);
+    // see visacase status
 
+    // agent see assigned visacase
 
- }
+    // admin assign visacase to agent
 
-            //see visacase status
+    // auto visacase assign to agent when visacase created
 
-            //agent see assigned visacase
+    // document handling for visacase
 
-            //admin assign visacase to agent
+    // logging for visacase
 
-            //auto visacase assign to agent when visacase created
+    // notification for visacase
 
-            //document handling for visacase
-
-            //logging for visacase
-
-            //notification for visacase
-
-            //Status update for visacase
-
+    // Status update for visacase
 
 }

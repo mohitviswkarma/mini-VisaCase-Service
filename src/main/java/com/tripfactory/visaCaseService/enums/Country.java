@@ -12,5 +12,16 @@ public enum Country {
     FRANCE,
     JAPAN,
     INDONESIA,
-    THAILAND    
+    THAILAND    ;
+
+    public static Country fromString(String countryStr) {
+            try {
+                return Country.valueOf(countryStr.trim().toUpperCase());
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Invalid destination country: " + countryStr);
+            }
+    }
+
+
+    
 }

@@ -32,6 +32,17 @@ public class AuthService {
         return user;
     }
 
+    public User getUserByEmail(String email) {
+        try {
+            if (email == null || email.isEmpty()) {
+                throw new IllegalArgumentException("Email cannot be null or empty");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+            return null;
+        }
+        return userRepository.findUserByEmailId(email);
+    }
 
     private void checkBusinessLogicForRegistration(User user) {
 

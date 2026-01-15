@@ -1,10 +1,15 @@
 package com.tripfactory.visaCaseService.app;
 
 import com.tripfactory.visaCaseService.controller.AuthController;
+import com.tripfactory.visaCaseService.controller.VisaCaseController;
 import com.tripfactory.visaCaseService.enums.UserType;
+import com.tripfactory.visaCaseService.model.User;
 import com.tripfactory.visaCaseService.repository.UserRepository;
+import com.tripfactory.visaCaseService.repository.VisaCaseRepository;
 import com.tripfactory.visaCaseService.repository.impl.UserRepositoryImpl;
+import com.tripfactory.visaCaseService.repository.impl.VisaCaseRepositoryImpl;
 import com.tripfactory.visaCaseService.service.AuthService;
+import com.tripfactory.visaCaseService.service.VisaCaseService;
 import com.tripfactory.visaCaseService.util.HibernateUtil;
 import jakarta.persistence.EntityManager;
 import org.hibernate.SessionFactory;
@@ -19,8 +24,11 @@ public class Main {
             entityManager.getTransaction().begin();
 
             UserRepository userRepository = new UserRepositoryImpl(entityManager);
+            VisaCaseRepository visaCaseRepository = new VisaCaseRepositoryImpl(entityManager);
             AuthService authService = new AuthService(userRepository);
             AuthController authController = new AuthController(authService);
+            VisaCaseService visaCaseService = new VisaCaseService(visaCaseRepository);
+            VisaCaseController visaCaseController = new VisaCaseController(visaCaseService); 
 
 
             System.out.println("Processing Registration...");
@@ -38,11 +46,11 @@ public class Main {
           //  authController.loginUser("mohit1@gmail.com", "12345678");
 
           //create VisaCases
-                
-        authController.CreateVisaCase("logedInUserId","DestinationCountry","travelStartDate","travelEndDate");
+          System.out.println("VIsaCase Creating...");
+          User user = authController.getLoggedInUser("mohit1@gmail.com");
+          visaCaseController.CreateVisaCase(user, "USA", "2026-12-02", "2026-12-03");
+        System.out.println("Visacase Creation Done!");
 
-            entityManager.getTransaction().commit();
-            System.out.println("trx commited and finished!");
 
         } catch (Exception e) {
             if (entityManager.getTransaction().isActive()) {
